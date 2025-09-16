@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Common CSS files -->
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+
+    <!-- Project specific CSS -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <title>Color Palette Generator</title>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1>🎨 Color Palette Generator</h1>
+        <p>Generate beautiful 5-color palettes and save your favorites</p>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <!-- Controls Section -->
+        <section class="controls">
+          <div class="control-group">
+            <button id="generate-btn" class="btn btn-primary">
+              🎲 Generate New Palette
+            </button>
+            <button id="save-palette-btn" class="btn btn-secondary" disabled>
+              💾 Save Palette
+            </button>
+            <button id="export-btn" class="btn btn-tertiary">
+              📤 Export Palettes
+            </button>
+            <label for="import-file" class="btn btn-tertiary">
+              📥 Import Palettes
+              <input
+                type="file"
+                id="import-file"
+                accept=".json"
+                style="display: none"
+              />
+            </label>
+          </div>
+
+          <div class="generation-options">
+            <label for="palette-type">Generation Mode:</label>
+            <select id="palette-type">
+              <option value="random">Random</option>
+              <option value="monochromatic">Monochromatic</option>
+              <option value="analogous">Analogous</option>
+              <option value="complementary">Complementary</option>
+              <option value="triadic">Triadic</option>
+            </select>
+
+            <label for="base-color">Base Color:</label>
+            <input type="color" id="base-color" value="#3498db" />
+          </div>
+        </section>
+
+        <!-- Current Palette Display -->
+        <section class="current-palette">
+          <h2>Current Palette</h2>
+          <div id="palette-display" class="palette-grid">
+            <!-- Colors will be generated here -->
+          </div>
+          <div class="palette-info">
+            <div class="palette-formats">
+              <button class="copy-btn" data-format="hex">Copy HEX</button>
+              <button class="copy-btn" data-format="rgb">Copy RGB</button>
+              <button class="copy-btn" data-format="hsl">Copy HSL</button>
+              <button id="preview-btn" class="btn btn-accent">
+                🎨 Preview
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Saved Palettes Section -->
+        <section class="saved-palettes">
+          <div class="section-header">
+            <h2>Saved Palettes</h2>
+            <button id="clear-all-btn" class="btn btn-danger btn-sm">
+              Clear All
+            </button>
+          </div>
+          <div id="saved-palettes-grid" class="saved-palettes-grid">
+            <!-- Saved palettes will appear here -->
+          </div>
+          <div id="empty-state" class="empty-state">
+            <p>No saved palettes yet. Generate and save your first palette!</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Palette Name Modal -->
+    <div id="name-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Save Palette</h3>
+          <button id="close-modal" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <label for="modal-palette-name">Palette Name:</label>
+          <input
+            type="text"
+            id="modal-palette-name"
+            placeholder="Enter a name for this palette..."
+            maxlength="50"
+          />
+        </div>
+        <div class="modal-footer">
+          <button id="cancel-save" class="btn btn-secondary">Cancel</button>
+          <button id="confirm-save" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color Preview Modal -->
+    <div id="preview-modal" class="modal hidden">
+      <div class="modal-content preview-modal">
+        <div class="modal-header">
+          <h3 id="preview-title">Color Preview</h3>
+          <button id="close-preview" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="preview-content" class="preview-showcase">
+            <!-- Preview content will be dynamically generated -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="close-preview-btn" class="btn btn-secondary">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Common JS files -->
+    <script src="js/utilities.js" defer></script>
+    <script src="js/main.js" defer></script>
+
+    <!-- Project specific JS -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
